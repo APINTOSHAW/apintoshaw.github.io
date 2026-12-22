@@ -1,1 +1,1 @@
-Mini Halloween Cryptography Challenge
+Mini Christmas Cryptography Challenge
