@@ -5,7 +5,6 @@ const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const substitutionAlphabet = "QWERTYUIOPASDFGHJKLZXCVBNM";
 
 // Pigpen-style symbols.
-// The reference key displayed to the player uses the same mapping.
 const pigpenSymbols = [
   "┌", "┬", "┐", "├", "┼", "┤", "└", "┴", "┘",
   "┌•", "┬•", "┐•", "├•", "┼•", "┤•", "└•", "┴•", "┘•",
@@ -14,41 +13,31 @@ const pigpenSymbols = [
 
 const levels = [
   {
-    title: "The Witch's Message",
+    title: "Santa's Secret Message",
     type: "Caesar Cipher — Shift 13",
-    message: "THE WITCH IS WATCHING",
-    instructions:
-      "The witch left a message in a Caesar cipher. Reverse the 13-letter shift to discover your next clue."
+    message: "SANTA NEEDS YOUR HELP"
   },
   {
-    title: "The Cursed Alphabet",
+    title: "The Elves' Secret Alphabet",
     type: "Substitution Cipher",
-    message: "ENCHANT THE CANDY",
-    instructions:
-      "A ghost has replaced every letter using a secret alphabet. Use the reference key to decode the message.",
+    message: "THE PRESENTS ARE MISSING",
     showSubstitutionKey: false
   },
   {
-    title: "The Digital Séance",
+    title: "A Message from the Workshop",
     type: "Binary to ASCII",
-    message: "THE GHOST SPEAKS IN BINARY",
-    instructions:
-      "The ghost has turned its message into binary. Each group of eight bits represents one character."
+    message: "THE REINDEER KNOW THE WAY"
   },
   {
-    title: "The Pumpkin's Seal",
+    title: "The North Pole's Ancient Seal",
     type: "Pigpen Cipher",
-    message: "HALLOWEEN IS FULL OF MYSTERY",
-    instructions:
-      "The pumpkin's seal uses a Pigpen-style cipher. Match the symbols to the alphabet in the reference key.",
+    message: "CHRISTMAS MAGIC IS REAL",
     showPigpenKey: false
   },
   {
-    title: "The Final Secret",
+    title: "The Final Christmas Secret",
     type: "Image Metadata",
-    message: "PUMPKIN KING",
-    instructions:
-      "You have reached the final mystery.",
+    message: "CHRISTMAS SPIRIT",
     finalImage: true
   }
 ];
@@ -58,7 +47,6 @@ let completed = false;
 
 // ---------- CIPHER FUNCTIONS ----------
 
-// Caesar cipher: a shift of 13 is also known as ROT13.
 function caesarEncrypt(message, shift = 13) {
   return message.toUpperCase().split("").map(char => {
     const index = alphabet.indexOf(char);
@@ -79,14 +67,12 @@ function substitutionEncrypt(message) {
   }).join("");
 }
 
-// Convert each character into an 8-bit ASCII binary string.
 function binaryEncrypt(message) {
   return message.split("").map(char => {
     return char.charCodeAt(0).toString(2).padStart(8, "0");
   }).join(" ");
 }
 
-// Convert a message into Pigpen-style symbols.
 function pigpenEncrypt(message) {
   return message.toUpperCase().split("").map(char => {
     const index = alphabet.indexOf(char);
@@ -118,7 +104,7 @@ function encryptMessage(level) {
     return pigpenEncrypt(level.message);
   }
 
-  return "LOOK BEYOND THE PICTURE";
+  return "LOOK BEYOND THE CHRISTMAS PICTURE";
 }
 
 // ---------- REFERENCE KEYS ----------
@@ -134,7 +120,7 @@ function createReferenceKey() {
     container.classList.remove("hidden");
 
     container.innerHTML = `
-      <p class="reference-title">SUBSTITUTION ALPHABET</p>
+      <p class="reference-title">ELVES' SECRET ALPHABET</p>
       <p>Original: &nbsp; ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
       <p>Secret: &nbsp;&nbsp; ${substitutionAlphabet}</p>
     `;
@@ -145,7 +131,7 @@ function createReferenceKey() {
 
     const title = document.createElement("p");
     title.className = "reference-title";
-    title.textContent = "PIGPEN REFERENCE KEY";
+    title.textContent = "NORTH POLE SYMBOL KEY";
     container.appendChild(title);
 
     const grid = document.createElement("div");
@@ -177,37 +163,54 @@ function createFinalImage() {
     <svg xmlns="http://www.w3.org/2000/svg"
          width="600" height="400" viewBox="0 0 600 400">
       <metadata>
-        Halloween Mystery Clue.
-        Secret answer: PUMPKIN KING.
+        North Pole Mystery Clue.
+        Secret answer: CHRISTMAS SPIRIT.
       </metadata>
 
-      <rect width="600" height="400" fill="#100b18"/>
-      <circle cx="480" cy="80" r="48" fill="#ffdc91"/>
+      <rect width="600" height="400" fill="#081b14"/>
 
-      <g fill="#100b18">
-        <path d="M430 80 L450 65 L460 85 Z"/>
-        <path d="M475 65 L495 65 L485 85 Z"/>
+      <circle cx="480" cy="75" r="42" fill="#f5d58b"/>
+
+      <g fill="#ffffff">
+        <circle cx="90" cy="65" r="3"/>
+        <circle cx="190" cy="110" r="3"/>
+        <circle cx="330" cy="55" r="3"/>
+        <circle cx="420" cy="145" r="3"/>
+        <circle cx="540" cy="190" r="3"/>
+        <circle cx="140" cy="185" r="3"/>
       </g>
 
-      <g fill="#1b1027">
-        <path d="M0 300 L90 190 L180 300 Z"/>
-        <path d="M120 300 L260 160 L390 300 Z"/>
-        <path d="M330 300 L470 180 L600 300 Z"/>
+      <g fill="#174b32">
+        <path d="M0 330 L90 190 L180 330 Z"/>
+        <path d="M100 330 L230 150 L360 330 Z"/>
+        <path d="M300 330 L450 165 L600 330 Z"/>
       </g>
 
-      <g transform="translate(300 250)">
-        <ellipse rx="83" ry="65" fill="#ff7b18"/>
-        <ellipse rx="52" ry="65" fill="#e96710"/>
-        <rect x="-9" y="-85" width="18" height="25" rx="4"
-              fill="#658346"/>
-        <path d="M-40 -10 L-20 12 L-2 -10 Z" fill="#100b18"/>
-        <path d="M10 -10 L30 12 L48 -10 Z" fill="#100b18"/>
-        <path d="M-35 25 Q0 55 35 25 Z" fill="#100b18"/>
+      <g fill="#a8293c">
+        <circle cx="90" cy="265" r="7"/>
+        <circle cx="230" cy="230" r="7"/>
+        <circle cx="450" cy="260" r="7"/>
+        <circle cx="390" cy="300" r="7"/>
       </g>
 
-      <text x="300" y="370" text-anchor="middle"
+      <g transform="translate(300 255)">
+        <rect x="-9" y="-100" width="18" height="30"
+              rx="5" fill="#8b5a2b"/>
+        <path d="M0 -100 L-90 -20 L90 -20 Z" fill="#17633c"/>
+        <path d="M0 -70 L-115 35 L115 35 Z" fill="#17633c"/>
+        <path d="M0 -35 L-140 85 L140 85 Z" fill="#17633c"/>
+        <rect x="-12" y="85" width="24" height="35" fill="#80502f"/>
+
+        <circle cx="-60" cy="-20" r="9" fill="#d9ad55"/>
+        <circle cx="55" cy="10" r="9" fill="#a8293c"/>
+        <circle cx="-20" cy="50" r="9" fill="#d9ad55"/>
+        <circle cx="80" cy="55" r="9" fill="#a8293c"/>
+        <path d="M0 -112 L-12 -90 L12 -90 Z" fill="#f5d58b"/>
+      </g>
+
+      <text x="300" y="385" text-anchor="middle"
             font-family="monospace" font-size="19"
-            fill="#ff7b18">SOME SECRETS ARE HIDDEN</text>
+            fill="#f5d58b">THE MAGIC OF CHRISTMAS</text>
     </svg>
   `;
 
@@ -218,7 +221,6 @@ function createFinalImage() {
   const url = URL.createObjectURL(blob);
 
   document.getElementById("finalImage").src = url;
-  document.getElementById("downloadImage").href = url;
 }
 
 // ---------- LEVEL DISPLAY ----------
@@ -237,10 +239,8 @@ function loadLevel() {
   document.getElementById("progressBar").style.width =
     `${((currentLevel + 1) / levels.length) * 100}%`;
 
-
   document.getElementById("levelTitle").textContent =
     level.title;
-
 
   document.getElementById("encryptedMessage").textContent =
     encryptMessage(level);
@@ -250,7 +250,7 @@ function loadLevel() {
 
   document.getElementById("submitButton").disabled = false;
   document.getElementById("submitButton").textContent =
-    "CHECK ANSWER";
+    "UNLOCK THE CLUE";
 
   document.getElementById("feedback").textContent = "";
 
@@ -294,25 +294,24 @@ document.getElementById("answerForm").addEventListener(
       completed = true;
 
       feedback.textContent =
-        "🎃 CORRECT! THE SPELL IS BROKEN.";
+        "🎄 CORRECT! YOU'VE SAVED CHRISTMAS!";
 
-      feedback.style.color = "#ff9d4e";
+      feedback.style.color = "#f5d58b";
 
       document.getElementById("answerInput").disabled = true;
 
       document.getElementById("submitButton").textContent =
         currentLevel === levels.length - 1
-          ? "CLAIM YOUR VICTORY"
-          : "UNLOCK NEXT LEVEL";
+          ? "CLAIM YOUR CHRISTMAS VICTORY"
+          : "UNLOCK NEXT CHALLENGE";
     } else {
       feedback.textContent =
-        "👻 NOT QUITE. THE MYSTERY REMAINS.";
+        "❄ NOT QUITE! THE NORTH POLE NEEDS YOU.";
 
       feedback.style.color = "#ff7777";
     }
   }
 );
-
 
 // ---------- PROGRESSION AND VICTORY ----------
 
@@ -330,23 +329,34 @@ function advanceLevel() {
 function showVictoryScreen() {
   document.querySelector(".game").innerHTML = `
     <header class="header">
-      <p class="eyebrow">THE CURSE IS BROKEN</p>
-      <h1>MYSTERY SOLVED 🎃</h1>
+      <p class="eyebrow">A MESSAGE FROM THE NORTH POLE</p>
+      <h1>CHRISTMAS SAVED 🎄</h1>
       <p class="subtitle">
-        You survived all five Halloween cipher challenges!
+        You successfully solved all five Christmas challenges!
       </p>
     </header>
 
     <section class="puzzle">
       <h2>MASTER CODEBREAKER</h2>
+
       <p>
-        You defeated the witch's cipher, uncovered the cursed alphabet,
-        translated the binary, decoded the Pigpen symbols, and discovered
-        the final secret. Bring Mr. Pinto-Shaw your chromebook still on this page to claim your prize!
+        You've decoded Santa's secret message, uncovered the elves'
+        alphabet, translated the binary transmission, and cracked
+        the ancient North Pole symbols.
       </p>
+
+      <p>
+        Thanks to you, Christmas magic is safe!
+      </p>
+
+      <p>
+        Bring Mr. Pinto-Shaw your Chromebook, still on this page,
+        to claim your Christmas prize!
+      </p>
+
+      <h1>🎁 ❄ 🎄</h1>
     </section>
   `;
-
 }
 
 // Begin!
