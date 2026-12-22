@@ -4,16 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Halloween Decipher</title>
+  <title>The North Pole Cipher</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="game">
     <header class="header">
-      <p class="eyebrow">A HALLOWEEN MYSTERY</p>
-      <h1>DECIPHER<span> 🎃</span></h1>
-      <p class="subtitle">Five puzzles. Five secrets. One final mystery.</p>
+      <p class="eyebrow">A CLASSIFIED NORTH POLE MYSTERY</p>
+      <h1>DECIPHER<span> 🎄</span></h1>
+      <p class="subtitle">
+        Five puzzles. Five secrets. Can you save Christmas?
+      </p>
     </header>
 
     <div class="progress-info">
@@ -33,7 +35,7 @@
       <div id="reference" class="reference hidden"></div>
 
       <div id="imageArea" class="image-area hidden">
-        <img id="finalImage" alt="A mysterious Halloween clue">
+        <img id="finalImage" alt="A mysterious Christmas clue">
       </div>
 
       <label for="answerInput">YOUR ANSWER</label>
@@ -42,12 +44,13 @@
         <input
           id="answerInput"
           type="text"
-          placeholder="Decode the secret..."
+          placeholder="Unlock Santa's secret..."
           autocomplete="off"
           required
         >
+
         <button id="submitButton" type="submit">
-          CHECK ANSWER
+          UNLOCK THE CLUE
         </button>
       </form>
 
@@ -55,8 +58,8 @@
     </section>
 
     <footer>
-      <span>ENTER IF YOU DARE</span>
-      <span>☠ FIVE CHALLENGES AWAIT ☠</span>
+      <span>TOP SECRET: NORTH POLE</span>
+      <span>❄ FIVE CHRISTMAS CHALLENGES AWAIT ❄</span>
     </footer>
   </main>
 </body>
