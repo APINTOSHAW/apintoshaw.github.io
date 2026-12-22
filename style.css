@@ -1,14 +1,14 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
 
 :root {
-  --orange: #ff7b18;
-  --purple: #a66cff;
-  --background: #100b18;
-  --panel: #1c1427;
-  --text: #f7eee4;
-  --muted: #b6a8c5;
-  --border: #443253;
+  --orange: #d9ad55;
+  --purple: #b83245;
+  --background: #081b14;
+  --panel: #10291f;
+  --text: #fff5e6;
+  --muted: #b7c8ba;
+  --border: #365b46;
 }
 
 * {
@@ -23,7 +23,7 @@ body {
   justify-content: center;
   align-items: center;
   background:
-    radial-gradient(ellipse at top, #342044 0%, transparent 55%),
+    radial-gradient(ellipse at top, #24543b 0%, transparent 55%),
     var(--background);
   color: var(--text);
   font-family: "Roboto Mono", monospace;
@@ -48,10 +48,12 @@ body {
 
 h1 {
   margin: 12px 0;
-  font-family: "Creepster", cursive;
+  font-family: "Mountains of Christmas", cursive;
   font-size: clamp(48px, 10vw, 82px);
-  font-weight: normal;
-  letter-spacing: 3px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #f5d58b;
+  text-shadow: 0 0 18px #d9ad5540;
 }
 
 h1 span {
@@ -75,7 +77,7 @@ h1 span {
 
 .progress-track {
   height: 6px;
-  background: #35263f;
+  background: #294435;
   margin: 12px 0 25px;
   border-radius: 20px;
   overflow: hidden;
@@ -84,7 +86,7 @@ h1 span {
 #progressBar {
   height: 100%;
   width: 20%;
-  background: linear-gradient(90deg, var(--orange), var(--purple));
+  background: linear-gradient(90deg, var(--purple), var(--orange));
   transition: width 0.3s;
 }
 
@@ -93,15 +95,14 @@ h1 span {
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 14px;
-  box-shadow: 0 18px 50px #0005;
+  box-shadow: 0 18px 50px #0006;
 }
-
 
 h2 {
   font-size: clamp(23px, 5vw, 30px);
   margin: 12px 0;
+  color: #f5d58b;
 }
-
 
 .encrypted {
   margin: 24px 0;
@@ -110,10 +111,10 @@ h2 {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #110d19;
-  border: 1px dashed #694783;
+  background: #091b14;
+  border: 1px dashed #9a4350;
   border-radius: 9px;
-  color: var(--orange);
+  color: #f0c66f;
   text-align: center;
   font-size: clamp(18px, 4vw, 27px);
   font-weight: bold;
@@ -124,7 +125,8 @@ h2 {
 .reference {
   padding: 16px;
   margin: 20px 0;
-  background: #120e19;
+  background: #091b14;
+  border: 1px solid #294435;
   border-radius: 8px;
   line-height: 2;
   overflow-wrap: anywhere;
@@ -151,7 +153,7 @@ h2 {
 
 .key-symbol {
   display: block;
-  color: var(--orange);
+  color: #f0c66f;
   font-size: 23px;
 }
 
@@ -161,6 +163,7 @@ h2 {
   border: 1px dashed var(--border);
   border-radius: 10px;
   text-align: center;
+  background: #091b14;
 }
 
 .image-area img {
@@ -200,7 +203,7 @@ label {
 input {
   width: 100%;
   padding: 15px;
-  background: #100b18;
+  background: #091b14;
   border: 1px solid var(--border);
   border-radius: 7px;
   color: white;
@@ -209,7 +212,7 @@ input {
 }
 
 input:focus {
-  outline: 2px solid var(--purple);
+  outline: 2px solid var(--orange);
   outline-offset: 2px;
 }
 
@@ -217,26 +220,27 @@ button {
   width: 100%;
   margin-top: 12px;
   padding: 15px;
-  border: 0;
+  border: 1px solid #e5c477;
   border-radius: 7px;
-  background: var(--orange);
-  color: #1b0d05;
+  background: #a8293c;
+  color: #fff5e6;
   font: inherit;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 button:hover {
-  background: #ff9d4e;
+  background: #c33b4e;
+  box-shadow: 0 0 15px #a8293c55;
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
 
 #feedback {
   min-height: 24px;
@@ -250,7 +254,7 @@ footer {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 22px;
-  color: #86738f;
+  color: #829b89;
   font-size: 9px;
   letter-spacing: 1px;
 }
